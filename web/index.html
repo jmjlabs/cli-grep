@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-grep — Streaming Regular Expression Matcher | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-grep</h1>
+      <p class="subtitle">Matches regular expressions line-by-line with case-insensitivity (<code>-i</code>), invert match (<code>-v</code>), line numbers (<code>-n</code>), and match count (<code>-c</code>).</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Pattern &amp; Input</span><span>regex crate</span></div>
+      <div class="field-group">
+        <label for="patternInput">Regex Pattern</label>
+        <input id="patternInput" type="text" value="^err.*\d+" />
+      </div>
+      <div class="field-group">
+        <label>Flags</label>
+        <div class="flags-row">
+          <label class="flag-chip"><input type="checkbox" id="flagI" checked /> -i ignore case</label>
+          <label class="flag-chip"><input type="checkbox" id="flagV" /> -v invert</label>
+          <label class="flag-chip"><input type="checkbox" id="flagN" checked /> -n line numbers</label>
+          <label class="flag-chip"><input type="checkbox" id="flagC" /> -c count only</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="inputText">stdin Content</label>
+        <textarea id="inputText" spellcheck="false">INFO server started on :8080
+Error 404 /missing
+WARN high memory usage
+error 500 upstream timeout
+INFO healthcheck ok
+</textarea>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Run cli-grep</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Matches</span><span id="matchBadge">0 matches</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-grep">github.com/jmjlabs/cli-grep</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

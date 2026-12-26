@@ -2,6 +2,9 @@ use std::fs::{self, File};
 use std::io::{self, BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 use regex::RegexBuilder;
 
 #[derive(Debug, Default, Clone, Copy)]
