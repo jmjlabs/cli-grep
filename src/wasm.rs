@@ -35,7 +35,10 @@ pub fn run_grep(
     let re = match compile_pattern(pattern, ignore_case) {
         Ok(r) => r,
         Err(e) => {
-            return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e.to_string()));
+            return format!(
+                "{\"ok\":false,\"error\":\"{}\"}",
+                escape_json(&e.to_string())
+            );
         }
     };
     let opts = GrepOptions {
@@ -47,8 +50,8 @@ pub fn run_grep(
         show_filename: false,
     };
     let mut out = Vec::new();
-    let stats = grep_reader(Cursor::new(input.as_bytes()), &mut out, &re, None, opts)
-        .unwrap_or_default();
+    let stats =
+        grep_reader(Cursor::new(input.as_bytes()), &mut out, &re, None, opts).unwrap_or_default();
     let output = String::from_utf8_lossy(&out);
     format!(
         "{\"ok\":true,\"matched\":{},\"output\":\"{}\"}",

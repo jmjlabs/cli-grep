@@ -5,7 +5,11 @@ use clap::Parser;
 use cli_grep::{GrepOptions, collect_files, compile_pattern, grep_file, grep_reader};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-grep", version, about = "Search for regex patterns in files or standard input")]
+#[command(
+    name = "cli-grep",
+    version,
+    about = "Search for regex patterns in files or standard input"
+)]
 struct Cli {
     /// Ignore case distinctions in pattern and input
     #[arg(short = 'i', long = "ignore-case")]
@@ -60,7 +64,11 @@ fn main() -> ExitCode {
         return match grep_reader(stdin.lock(), &mut writer, &re, None, opts) {
             Ok(stats) => {
                 let _ = writer.flush();
-                if stats.matched_lines > 0 { ExitCode::SUCCESS } else { ExitCode::FAILURE }
+                if stats.matched_lines > 0 {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::FAILURE
+                }
             }
             Err(err) => {
                 eprintln!("cli-grep: stdin: {err}");

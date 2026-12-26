@@ -130,13 +130,19 @@ mod tests {
 
     #[test]
     fn matches_regex_case_insensitive_and_line_numbers() {
-        let re = compile_pattern("^err.*\d+", true).unwrap();
+        let re = compile_pattern(r"^err.*\d+", true).unwrap();
         let input = "INFO ok\nError 404\nWARN low\nerror 500\n";
         let mut out = Vec::new();
-        let opts = GrepOptions { line_number: true, ..Default::default() };
+        let opts = GrepOptions {
+            line_number: true,
+            ..Default::default()
+        };
         let stats = grep_reader(Cursor::new(input), &mut out, &re, None, opts).unwrap();
         assert_eq!(stats.matched_lines, 2);
-        assert_eq!(String::from_utf8(out).unwrap(), "2:Error 404\n4:error 500\n");
+        assert_eq!(
+            String::from_utf8(out).unwrap(),
+            "2:Error 404\n4:error 500\n"
+        );
     }
 
     #[test]
@@ -144,7 +150,11 @@ mod tests {
         let re = compile_pattern("skip", false).unwrap();
         let input = "keep1\nskip\nkeep2\n";
         let mut out = Vec::new();
-        let opts = GrepOptions { invert_match: true, count_only: true, ..Default::default() };
+        let opts = GrepOptions {
+            invert_match: true,
+            count_only: true,
+            ..Default::default()
+        };
         let stats = grep_reader(Cursor::new(input), &mut out, &re, None, opts).unwrap();
         assert_eq!(stats.matched_lines, 2);
         assert_eq!(String::from_utf8(out).unwrap(), "2\n");
