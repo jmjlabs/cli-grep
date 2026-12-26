@@ -36,7 +36,7 @@ pub fn run_grep(
         Ok(r) => r,
         Err(e) => {
             return format!(
-                "{\"ok\":false,\"error\":\"{}\"}",
+                "{{\"ok\":false,\"error\":\"{}\"}}",
                 escape_json(&e.to_string())
             );
         }
@@ -54,7 +54,7 @@ pub fn run_grep(
         grep_reader(Cursor::new(input.as_bytes()), &mut out, &re, None, opts).unwrap_or_default();
     let output = String::from_utf8_lossy(&out);
     format!(
-        "{\"ok\":true,\"matched\":{},\"output\":\"{}\"}",
+        "{{\"ok\":true,\"matched\":{},\"output\":\"{}\"}}",
         stats.matched_lines,
         escape_json(&output)
     )
